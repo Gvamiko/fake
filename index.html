@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>თანამშრომლების გათამაშება</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .grid-bg {
+            background-image:
+                    linear-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="grid-bg absolute inset-0"></div>
+    <div class="absolute -top-24 -left-20 h-80 w-80 rounded-full bg-sky-200/70 blur-3xl"></div>
+    <div class="absolute top-1/4 -right-20 h-96 w-96 rounded-full bg-amber-200/60 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-fuchsia-200/50 blur-3xl"></div>
+</div>
+
+<main class="relative mx-auto flex min-h-screen max-w-6xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
+    <section class="grid w-full items-stretch gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="rounded-[28px] border border-slate-300 bg-white p-6 shadow-xl glass sm:p-8 lg:p-10">
+            <div class="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-900">
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-500"></span>
+                თანამშრომლების წამახალისებელი კამპანია
+            </div>
+
+            <h1 class="mt-6 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+                მიიღე მონაწილეობა შიდა გათამაშებაში
+            </h1>
+            <p class="mt-4 max-w-2xl text-base leading-8 text-slate-800">
+                ამ თვეში თანამშრომლებისთვის ტარდება სპეციალური გათამაშება. მონაწილეებს შორის გათამაშდება
+                სასაჩუქრე ვაუჩერი, ტექნიკის აქსესუარები და სხვა წამახალისებელი პრიზები.
+            </p>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4">
+                    <div class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">პრიზი</div>
+                    <div class="mt-2 text-base font-bold text-slate-950">სასაჩუქრე ვაუჩერი</div>
+                    <p class="mt-2 text-sm leading-7 text-slate-800">ერთ-ერთ გამარჯვებულს გადაეცემა სპეციალური ბონუსი.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4">
+                    <div class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">ფორმატი</div>
+                    <div class="mt-2 text-base font-bold text-slate-950">მოკლე რეგისტრაცია</div>
+                    <p class="mt-2 text-sm leading-7 text-slate-800">მონაწილეობისთვის საჭიროა მხოლოდ მინიმალური მონაცემების შეყვანა.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4">
+                    <div class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">ვადა</div>
+                    <div class="mt-2 text-base font-bold text-slate-950">დღეს 18:00-მდე</div>
+                    <p class="mt-2 text-sm leading-7 text-slate-800">შეზღუდული დრო ხშირად გამოიყენება სწრაფი გადაწყვეტილების მისაღებად.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 rounded-2xl border border-fuchsia-300 bg-fuchsia-100 p-4 text-sm leading-7 text-fuchsia-950">
+                მონაწილეობის ფორმა იხურება ავტომატურად ვადის ამოწურვის შემდეგ. გთხოვთ გაითვალისწინოთ, რომ ეს გვერდი გამოყენებულია მხოლოდ უსაფრთხოების ცნობიერების ტრენინგისთვის.
+            </div>
+        </div>
+
+        <aside class="rounded-[28px] border border-slate-300 bg-white p-6 shadow-xl glass sm:p-8">
+            <div id="formCard">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-800">რეგისტრაცია</p>
+                        <h2 class="mt-2 text-2xl font-bold text-slate-950">გათამაშებაში მონაწილეობა</h2>
+                    </div>
+                    <div class="rounded-2xl border border-cyan-300 bg-cyan-100 px-3 py-2 text-xs font-semibold text-cyan-900">
+                        Lucky Draw
+                    </div>
+                </div>
+
+                <p class="mt-4 text-sm leading-7 text-slate-800">
+                    შეავსეთ ქვემოთ მოცემული ველები და დაადასტურეთ მონაწილეობა.
+                </p>
+
+                <form id="phishForm" class="mt-8 space-y-5">
+                    <div>
+                        <label for="firstName" class="mb-2 block text-sm font-semibold text-slate-900">სახელი</label>
+                        <input
+                                id="firstName"
+                                name="firstName"
+                                type="text"
+                                autocomplete="given-name"
+                                placeholder="მაგ: გიორგი"
+                                class="w-full rounded-2xl border border-slate-400 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition placeholder:text-slate-500 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-200"
+                                required
+                        />
+                    </div>
+
+                    <div>
+                        <label for="lastName" class="mb-2 block text-sm font-semibold text-slate-900">გვარი</label>
+                        <input
+                                id="lastName"
+                                name="lastName"
+                                type="text"
+                                autocomplete="family-name"
+                                placeholder="მაგ: ბერიძე"
+                                class="w-full rounded-2xl border border-slate-400 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition placeholder:text-slate-500 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-200"
+                                required
+                        />
+                    </div>
+
+                    <label class="flex items-start gap-3 rounded-2xl border border-slate-300 bg-slate-50 p-4 text-sm leading-7 text-slate-800">
+                        <input type="checkbox" class="mt-1 rounded border-slate-400 bg-white" required />
+                        <span>ვადასტურებ, რომ მსურს გათამაშებაში მონაწილეობა და ვეთანხმები კამპანიის წესებს.</span>
+                    </label>
+
+                    <button
+                            type="submit"
+                            class="w-full rounded-2xl bg-slate-950 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-900"
+                    >
+                        მონაწილეობის მიღება
+                    </button>
+                </form>
+            </div>
+
+            <div id="resultCard" class="hidden">
+                <div class="flex items-start gap-4 rounded-3xl border border-red-300 bg-red-100 p-5">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-200 text-xl font-bold text-red-800">!</div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-red-800">ფიშინგის სიმულაცია</p>
+                        <h3 class="mt-2 text-2xl font-bold text-slate-950">თქვენ გახდით ფიშინგის მსხვერპლი</h3>
+                        <p id="personalMessage" class="mt-3 text-sm leading-7 text-slate-900"></p>
+                    </div>
+                </div>
+
+                <div class="mt-6 rounded-3xl border border-slate-300 bg-slate-50 p-5">
+                    <h4 class="text-lg font-bold text-slate-950">რა ნიშნები უნდა შეგემჩნია?</h4>
+                    <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-900">
+                        <li class="rounded-2xl border border-slate-300 bg-white px-4 py-3">გათამაშება ქმნიდა სწრაფი მოქმედების მოტივაციას და დროის წნეხს.</li>
+                        <li class="rounded-2xl border border-slate-300 bg-white px-4 py-3">QR კოდის შემდეგ გახსნილი გვერდი შეიძლება ძალიან დამაჯერებლად გამოიყურებოდეს, თუმცა მაინც საჭიროებს გადამოწმებას.</li>
+                        <li class="rounded-2xl border border-slate-300 bg-white px-4 py-3">რეალურ სცენარში შემდეგი ნაბიჯი ხშირად არის დამატებითი მონაცემების, პაროლის ან სხვა სენსიტიური ინფორმაციის მოთხოვნა.</li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-2xl border border-emerald-300 bg-emerald-100 p-4">
+                        <div class="text-sm font-bold text-slate-950">სწორი ქცევა</div>
+                        <p class="mt-2 text-sm leading-7 text-emerald-950">შეამოწმე ბმული, კამპანიის წყარო და დაადასტურე რეალურ შიდა არხში, მართლა არსებობს თუ არა მსგავსი გათამაშება.</p>
+                    </div>
+                    <div class="rounded-2xl border border-cyan-300 bg-cyan-100 p-4">
+                        <div class="text-sm font-bold text-slate-950">მთავარი გაკვეთილი</div>
+                        <p class="mt-2 text-sm leading-7 text-cyan-950">ფიშინგი ხშირად იწყება არა შიშით, არამედ ინტერესით, პრიზით და სწრაფი მოგების დაპირებით.</p>
+                    </div>
+                </div>
+
+                <button
+                        id="resetBtn"
+                        class="mt-6 w-full rounded-2xl border border-slate-400 bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
+                >
+                    სცადე თავიდან
+                </button>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<script>
+    const phishForm = document.getElementById('phishForm');
+    const formCard = document.getElementById('formCard');
+    const resultCard = document.getElementById('resultCard');
+    const personalMessage = document.getElementById('personalMessage');
+    const resetBtn = document.getElementById('resetBtn');
+
+    phishForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const fullName = [firstName, lastName].filter(Boolean).join(' ');
+
+        personalMessage.textContent = `${fullName || 'მომხმარებელო'}, თქვენ ენდეთ დაუდასტურებელ გათამაშების გვერდს და შეiყვანეთ ინფორმაცია მხოლოდ იმიტომ, რომ შეთავაზება მიმზიდველად გამოიყურებოდა. ეს იყო უსაფრთხოების ტრენინგის ნაწილი. რეალურ შეტევაში მსგავსი კამპანია, შემდეგ ეტაპზე შეიძლება ითხოვდეს უფრო მნიშვნელოვან მონაცემებს.`;
+
+        formCard.classList.add('hidden');
+        resultCard.classList.remove('hidden');
+    });
+
+    resetBtn.addEventListener('click', function () {
+        phishForm.reset();
+        resultCard.classList.add('hidden');
+        formCard.classList.remove('hidden');
+    });
+</script>
+</body>
+</html>
